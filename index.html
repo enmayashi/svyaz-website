@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Связь — ремонт техники</title>  
+  <title>Связь — ремонт телефонов, компьютеров и ноутбуков</title>
+  <meta name="description" content="Ремонт телефонов, компьютеров и ноутбуков. Диагностика, обслуживание и помощь с неисправностями техники. Свяжитесь с нами!">  
 <style>
   * {
     box-sizing: border-box;
@@ -21,20 +22,26 @@
     background: #0b1120;
   }
 
-  header {
-    padding: 22px 8%;
-    background: #111c32;
+header {
+    padding: 20px 8%;
+    background: rgba(17, 28, 50, 0.95);
+    backdrop-filter: blur(12px);
     display: flex;
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid #263550;
-  }
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
 
-  header h2 {
+header h2 {
     margin: 0;
     color: #60a5fa;
-    font-size: 26px;
-  }
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
 
 header nav {
   display: flex;
@@ -43,55 +50,121 @@ header nav {
 }
 
 header nav a {
-  color: #cbd5e1;
-  text-decoration: none;
-  font-size: 15px;
-  transition: 0.3s;
+    position: relative;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.3s ease;
 }
 
 header nav a:hover {
   color: #60a5fa;
 }
 
-  .hero {
-    padding: 110px 8%;
+header nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background: #60a5fa;
+    transition: width 0.3s ease;
+}
+
+header nav a:hover::after {
+    width: 100%;
+}
+
+.hero {
+    padding: 130px 8%;
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    background: linear-gradient(135deg, #0b1120, #172c50);
-  }
+    background:
+        radial-gradient(circle at 50% 40%, rgba(37, 99, 235, 0.18), transparent 55%),
+        linear-gradient(135deg, #0b1120, #172c50);
+}
 
-  .hero h1 {
-    font-size: 48px;
-    margin-bottom: 20px;
+.help-section {
+  flex-direction: column;
+}
+
+.help-section h2 {
+  color: white;
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.help-section p {
+  margin: 0 auto;
+}
+
+.hero-content {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.hero-label {
+    display: inline-block;
+    color: #60a5fa;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    padding: 9px 16px;
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    border-radius: 30px;
+    background: rgba(96, 165, 250, 0.08);
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 1.15;
+    margin-bottom: 25px;
     color: white;
-  }
+    font-weight: 800;
+    letter-spacing: -1px;
+}
 
-  .hero p {
-    font-size: 19px;
-    line-height: 1.7;
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
     color: #b6c4d8;
     max-width: 650px;
     margin: 0 auto;
-  }
+}
 
-  .button {
+.button {
     display: inline-block;
     margin-top: 28px;
-    padding: 16px 32px;
+    padding: 17px 36px;
     color: white;
-    background: #2563eb;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
     text-decoration: none;
-    border-radius: 10px;
-    border: none;
+    border-radius: 12px;
+    border: 1px solid rgba(147, 197, 253, 0.25);
     cursor: pointer;
     font-size: 16px;
     font-weight: bold;
-    transition: 0.3s;
-  }
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.25);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+}
 
   .button:hover {
-    background: #3b82f6;
-    transform: translateY(-3px);
-  }
+    background: linear-gradient(135deg, #3b82f6, #60a5fa);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.4);
+}
+
+.button:active {
+    transform: translateY(-1px);
+}
 
   .services {
     padding: 75px 8%;
@@ -113,18 +186,25 @@ header nav a:hover {
   }
 
   .service {
-    background: #1c2b45;
+    background: linear-gradient(145deg, #1c2b45, #172c50);
     padding: 32px 25px;
     border-radius: 16px;
     width: 260px;
+    min-height: 280px;
     border: 1px solid #304362;
-    transition: 0.3s;
-  }
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 
-  .service:hover {
+.service:hover {
     transform: translateY(-7px);
     border-color: #60a5fa;
-  }
+    box-shadow: 0 10px 25px rgba(96, 165, 250, 0.15);
+}
 
   .service h3 {
     color: #60a5fa;
@@ -133,8 +213,17 @@ header nav a:hover {
 
 
 .service-icon {
-  font-size: 42px;
-  margin-bottom: 15px;
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    font-size: 38px;
+    background: rgba(96, 165, 250, 0.12);
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    border-radius: 18px;
+    flex-shrink: 0;
 }
 
 
@@ -143,34 +232,52 @@ header nav a:hover {
     line-height: 1.6;
   }
 
-  footer {
-    padding: 30px;
+footer {
+    padding: 35px 8%;
     text-align: center;
     color: #94a3b8;
-    background: #0b1120;
-  }
+    background: #080e1b;
+    border-top: 1px solid #263550;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+footer a {
+    color: #60a5fa;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: #93c5fd;
+}
 
 .contacts {
-  padding: 75px 8%;
-  text-align: center;
-  background: #172c50;
+    padding: 90px 8%;
+    text-align: center;
+    background: linear-gradient(135deg, #172c50, #0b1120);
+    border-top: 1px solid #304362;
 }
 
 .contacts h2 {
-  font-size: 32px;
-  color: white;
+    font-size: 36px;
+    color: white;
+    margin-bottom: 20px;
 }
 
 .contacts p {
-  color: #b6c4d8;
-  font-size: 18px;
+    color: #b6c4d8;
+    font-size: 17px;
+    line-height: 1.8;
 }
 
 .contact-buttons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 30px;
 }
 
 .advantages {
@@ -193,26 +300,39 @@ header nav a:hover {
 }
 
 .advantage {
-  width: 260px;
-  padding: 30px 24px;
-  background: #172c50;
-  border: 1px solid #304362;
-  border-radius: 16px;
-  transition: 0.3s;
+    width: 260px;
+    min-height: 250px;
+    padding: 32px 25px;
+    background: linear-gradient(145deg, #1c2b45, #172c50);
+    border: 1px solid #304362;
+    border-radius: 16px;
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 }
 
 .advantage:hover {
-  transform: translateY(-7px);
-  border-color: #60a5fa;
+    transform: translateY(-7px);
+    border-color: #60a5fa;
+    box-shadow: 0 10px 25px rgba(96, 165, 250, 0.15);
 }
 
 .advantage h3 {
-  color: #60a5fa;
+    color: #60a5fa;
+    font-size: 20px;
+    margin: 18px 0 12px;
 }
 
 .advantage p {
-  color: #b6c4d8;
-  line-height: 1.6;
+    color: #b6c4d8;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
 }
 
 .reviews {
@@ -240,34 +360,56 @@ header nav a:hover {
 }
 
 .review {
-  width: 260px;
-  padding: 28px;
-  text-align: left;
-  background: #1c2b45;
-  border: 1px solid #304362;
-  border-radius: 16px;
+    width: 280px;
+    min-height: 260px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    background: linear-gradient(145deg, #1c2b45, #172c50);
+    border: 1px solid #304362;
+    border-radius: 16px;
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.review:hover {
+    transform: translateY(-7px);
+    border-color: #60a5fa;
+    box-shadow: 0 10px 25px rgba(96, 165, 250, 0.15);
 }
 
 .stars {
-  color: #fbbf24;
-  font-size: 22px;
-  letter-spacing: 3px;
+    color: #fbbf24;
+    font-size: 24px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+    text-shadow: 0 0 12px rgba(251, 191, 36, 0.2);
 }
 
 .review p {
-  color: #cbd5e1;
-  line-height: 1.6;
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
 }
 
 .review h3 {
-  color: #60a5fa;
-  font-size: 16px;
+    color: #60a5fa;
+    font-size: 16px;
+    margin-top: 20px;
+    margin-bottom: 0;
+    font-weight: bold;
 }
 
 .about {
-  padding: 80px 8%;
-  background: #172c50;
-  text-align: center;
+    padding: 90px 8%;
+    background: linear-gradient(135deg, #172c50, #111c32);
+    text-align: center;
+    border-top: 1px solid #263550;
+    border-bottom: 1px solid #263550;
 }
 
 .about-content {
@@ -276,15 +418,17 @@ header nav a:hover {
 }
 
 .about h2 {
-  color: white;
-  font-size: 32px;
-  margin-bottom: 25px;
+    color: white;
+    font-size: 36px;
+    margin-bottom: 25px;
 }
 
 .about p {
-  color: #b6c4d8;
-  font-size: 18px;
-  line-height: 1.8;
+    color: #b6c4d8;
+    font-size: 17px;
+    line-height: 1.9;
+    max-width: 750px;
+    margin: 0 auto;
 }
 
   @media (max-width: 600px) {
@@ -341,36 +485,44 @@ header nav a {
 }
 
 .faq-item {
-  max-width: 750px;
-  margin: 15px auto;
-  background: #172c50;
-  border: 1px solid #304362;
-  border-radius: 12px;
-  overflow: hidden;
-  text-align: left;
+    max-width: 750px;
+    margin: 15px auto;
+    background: linear-gradient(145deg, #1c2b45, #172c50);
+    border: 1px solid #304362;
+    border-radius: 14px;
+    overflow: hidden;
+    text-align: left;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
 }
 
 .faq-question {
-  width: 100%;
-  padding: 22px;
-  background: transparent;
-  border: none;
-  color: white;
-  font-size: 17px;
-  text-align: left;
-  cursor: pointer;
-  transition: 0.3s;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    width: 100%;
+    padding: 22px 25px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .faq-question::after {
-  content: "⌄";
-  color: #60a5fa;
-  font-size: 24px;
-  transition: transform 0.3s;
+    content: "⌄";
+    color: #60a5fa;
+    font-size: 26px;
+    transition: transform 0.3s ease, color 0.3s ease;
+    margin-left: 15px;
+    flex-shrink: 0;
+}
+
+.faq-question:hover::after {
+    color: #93c5fd;
 }
 
 .faq-question.active::after {
@@ -382,20 +534,24 @@ header nav a {
 }
 
 .faq-answer {
-  max-height: 0;
-  overflow: hidden;
-  padding: 0 22px;
-  color: #b6c4d8;
-  line-height: 1.7;
-  opacity: 0;
-  transition: max-height 0.35s ease, opacity 0.35s ease, padding 0.35s ease;
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 25px;
+    color: #b6c4d8;
+    font-size: 15px;
+    line-height: 1.8;
+    opacity: 0;
+    transition: max-height 0.35s ease,
+                opacity 0.35s ease,
+                padding 0.35s ease;
 }
 
 .faq-answer.open {
-  max-height: 150px;
-  padding: 0 22px 22px;
-  opacity: 1;
+    max-height: 200px;
+    padding: 0 25px 22px;
+    opacity: 1;
 }
+
 .menu-toggle {
   display: none;
   width: 40px;
@@ -449,45 +605,51 @@ header nav a {
 /* Request form */
 
 .request-form {
-  max-width: 550px;
-  margin: 40px auto 0;
-  padding: 35px;
-  background: #0b1120;
-  border: 1px solid #304362;
-  border-radius: 16px;
-  text-align: left;
+    max-width: 550px;
+    margin: 40px auto 0;
+    padding: 40px 35px;
+    background: linear-gradient(145deg, #111c32, #0b1120);
+    border: 1px solid #304362;
+    border-radius: 20px;
+    text-align: left;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
 }
 
 .request-form h3 {
-  color: white;
-  font-size: 24px;
-  text-align: center;
+    color: white;
+    font-size: 25px;
+    text-align: center;
+    margin-bottom: 15px;
 }
 
 .request-form p {
-  color: #b6c4d8;
-  text-align: center;
-  font-size: 15px;
-  margin-bottom: 25px;
+    color: #b6c4d8;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 30px;
 }
 
 .request-form input,
 .request-form textarea {
-  width: 100%;
-  padding: 15px;
-  margin-bottom: 15px;
-  background: #172c50;
-  border: 1px solid #304362;
-  border-radius: 8px;
-  color: white;
-  font-size: 15px;
-  font-family: Arial, sans-serif;
-  outline: none;
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: #172c50;
+    border: 1px solid #304362;
+    border-radius: 10px;
+    color: white;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    outline: none;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
 }
 
 .request-form input:focus,
 .request-form textarea:focus {
-  border-color: #60a5fa;
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.12);
 }
 
 .request-form input::placeholder,
@@ -500,7 +662,52 @@ header nav a {
 }
 
 .request-form button {
-  width: 100%;
+    width: 100%;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+
+    .service,
+    .advantage,
+    .review {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .service-list,
+    .advantage-list,
+    .review-list {
+        gap: 18px;
+    }
+
+    .about,
+    .contacts,
+    .advantages,
+    .reviews,
+    .faq {
+        padding: 55px 6%;
+    }
+
+    .request-form {
+        padding: 25px 20px;
+    }
+
+    .request-form h3 {
+        font-size: 21px;
+    }
+
+    .contacts h2,
+    .about h2,
+    .advantages h2,
+    .reviews h2,
+    .faq h2 {
+        font-size: 27px;
+    }
+
 }
 </style>
 </head>
@@ -528,17 +735,33 @@ header nav a {
 
   <main>
     <section class="hero" id="about">
-      <h1>Чтобы быть всегда на связи!</h1>
-      <p>Быстрый и качественный ремонт бытовой техники.</p>
-      <a href="https://t.me/vospitannikk" class="button" target="_blank">
-  Связаться с нами</a>
-    </section>
 
-    <section class="services" id="services">
-      <h2>Наши услуги</h2>
+  <div class="hero-content">
 
-      
-<div class="service-list">
+    <span class="hero-label">РЕМОНТ ТЕХНИКИ</span>
+
+    <h1>Чтобы быть всегда на связи!</h1>
+
+    <p>
+      Быстрый и качественный ремонт бытовой техники.
+      Помогаем вернуть вашим устройствам работоспособность.
+    </p>
+
+    <a href="https://t.me/enmayashi"
+       class="button"
+       target="_blank"
+       rel="noopener noreferrer">
+      Связаться с нами
+    </a>
+
+  </div>
+
+</section>
+
+<section class="services" id="services">
+  <h2>Наши услуги</h2>
+
+  <div class="service-list">
 
   <div class="service">
     <div class="service-icon">📱</div>
@@ -585,13 +808,21 @@ header nav a {
   </div>
 </section>
 
-    <section class="hero" id="contacts">
-      <h2>Нужна помощь?</h2>
-      <p>Позвоните нам и обсудите свою проблему.</p>
-      <a class="button" href="tel:+70000000000">
-        Позвонить
-      </a>
-    </section>
+    <section class="hero help-section" id="help">
+
+  <div class="hero-content">
+
+    <h2>Нужна помощь?</h2>
+
+    <p>Позвоните нам и обсудите свою проблему.</p>
+
+    <a class="button" href="tel:+79615424834">
+      Позвонить
+    </a>
+
+  </div>
+
+</section>
   </main>
 
 <section class="reviews">
@@ -673,7 +904,6 @@ header nav a {
   </div>
 </section>
 
-  <footer> 
 <section class="contacts" id="contacts">
   <h2>Остались вопросы?</h2>
   <p>Свяжитесь с нами — поможем решить вашу проблему.</p>
@@ -710,22 +940,21 @@ header nav a {
   </form>
 <p id="form-message"></p>
 </div>
-<a href="https://t.me/vospitannikk" class="button" target="_blank">
-  Оставить заявку
-</a>
+
   <div class="contact-buttons">
-    <a href="https://t.me/vospitannikk" class="button" target="_blank">
+    <a href="https://t.me/enmayashi" class="button" target="_blank">
       Написать в Telegram
     </a>
 
-    <a href="tel:+79181646568" class="button">
+    <a href="tel:+79615424834" class="button">
       Позвонить нам
     </a>
   </div>
 </section>
 
-    © 2026 Связь. Учебный проект.
-  </footer>
+<footer>
+  © 2026 Связь. Все права защищены.
+</footer>
 <script>
   const questions = document.querySelectorAll(".faq-question");
 
@@ -783,7 +1012,7 @@ requestForm.addEventListener("submit", function(event) {
   const phone = requestForm.querySelector('input[type="tel"]').value;
   const problem = requestForm.querySelector("textarea").value;
 
-  const telegramUsername = "vospitannikk";
+  const telegramUsername = "enmayashi";
 
   const message =
     "Здравствуйте! Новая заявка с сайта.\n\n" +
