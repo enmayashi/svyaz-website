@@ -326,6 +326,182 @@ header nav a {
       padding: 18px 6%;
     }
   }
+  /* FAQ section */
+
+.faq {
+  padding: 80px 8%;
+  background: #0b1120;
+  text-align: center;
+}
+
+.faq h2 {
+  color: white;
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.faq-item {
+  max-width: 750px;
+  margin: 15px auto;
+  background: #172c50;
+  border: 1px solid #304362;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: left;
+}
+
+.faq-question {
+  width: 100%;
+  padding: 22px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 17px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.3s;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-question::after {
+  content: "⌄";
+  color: #60a5fa;
+  font-size: 24px;
+  transition: transform 0.3s;
+}
+
+.faq-question.active::after {
+  transform: rotate(180deg);
+}
+
+.faq-question:hover {
+  color: #60a5fa;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 22px;
+  color: #b6c4d8;
+  line-height: 1.7;
+  opacity: 0;
+  transition: max-height 0.35s ease, opacity 0.35s ease, padding 0.35s ease;
+}
+
+.faq-answer.open {
+  max-height: 150px;
+  padding: 0 22px 22px;
+  opacity: 1;
+}
+.menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.menu-toggle span {
+  width: 26px;
+  height: 3px;
+  background: #60a5fa;
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+@media (max-width: 600px) {
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  header #main-nav {
+    display: none;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  header #main-nav.active {
+    display: flex;
+  }
+
+}
+/* Request form */
+
+.request-form {
+  max-width: 550px;
+  margin: 40px auto 0;
+  padding: 35px;
+  background: #0b1120;
+  border: 1px solid #304362;
+  border-radius: 16px;
+  text-align: left;
+}
+
+.request-form h3 {
+  color: white;
+  font-size: 24px;
+  text-align: center;
+}
+
+.request-form p {
+  color: #b6c4d8;
+  text-align: center;
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+.request-form input,
+.request-form textarea {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 15px;
+  background: #172c50;
+  border: 1px solid #304362;
+  border-radius: 8px;
+  color: white;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+  outline: none;
+}
+
+.request-form input:focus,
+.request-form textarea:focus {
+  border-color: #60a5fa;
+}
+
+.request-form input::placeholder,
+.request-form textarea::placeholder {
+  color: #94a3b8;
+}
+
+.request-form textarea {
+  resize: vertical;
+}
+
+.request-form button {
+  width: 100%;
+}
 </style>
 </head>
 
@@ -335,7 +511,13 @@ header nav a {
 <header id="top">
   <h2>Связь</h2>
 
-  <nav>
+  <button class="menu-toggle" aria-label="Открыть меню">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+  <nav id="main-nav">
     <a href="#top">Главная</a>
     <a href="#services">Услуги</a>
     <a href="#about-company">О компании</a>
@@ -440,7 +622,37 @@ header nav a {
 
   </div>
 </section>
+<section class="faq">
+  <h2>Часто задаваемые вопросы</h2>
 
+  <div class="faq-item">
+    <button class="faq-question">
+      Сколько времени занимает ремонт?
+    </button>
+    <div class="faq-answer">
+      Срок зависит от сложности неисправности.
+      После диагностики мы сообщим точное время.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      Сколько стоит диагностика?
+    </button>
+    <div class="faq-answer">
+      Стоимость диагностики уточняется при обращении.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      Как связаться с мастером?
+    </button>
+    <div class="faq-answer">
+      Вы можете написать нам в Telegram или позвонить.
+    </div>
+  </div>
+</section>
 <section class="about" id="about-company">
   <div class="about-content">
     <h2>О компании «Связь»</h2>
@@ -465,6 +677,39 @@ header nav a {
 <section class="contacts" id="contacts">
   <h2>Остались вопросы?</h2>
   <p>Свяжитесь с нами — поможем решить вашу проблему.</p>
+  <div class="request-form">
+
+  <h3>Оставить заявку</h3>
+
+  <p>Опишите свою проблему, и мы свяжемся с вами.</p>
+
+  <form id="request-form">
+
+    <input
+      type="text"
+      placeholder="Ваше имя"
+      required
+    >
+
+    <input
+      type="tel"
+      placeholder="Ваш телефон"
+      required
+    >
+
+    <textarea
+      placeholder="Опишите проблему"
+      rows="4"
+      required
+    ></textarea>
+
+    <button type="submit" class="button">
+  Отправить заявку
+</button>
+
+  </form>
+<p id="form-message"></p>
+</div>
 <a href="https://t.me/vospitannikk" class="button" target="_blank">
   Оставить заявку
 </a>
@@ -481,6 +726,78 @@ header nav a {
 
     © 2026 Связь. Учебный проект.
   </footer>
+<script>
+  const questions = document.querySelectorAll(".faq-question");
 
+  questions.forEach(function(question) {
+
+    question.addEventListener("click", function() {
+
+      const answer = question.nextElementSibling;
+      const isOpen = answer.classList.contains("open");
+
+      document.querySelectorAll(".faq-answer").forEach(function(item) {
+        item.classList.remove("open");
+      });
+
+      document.querySelectorAll(".faq-question").forEach(function(item) {
+        item.classList.remove("active");
+      });
+
+      if (!isOpen) {
+        answer.classList.add("open");
+        question.classList.add("active");
+      }
+
+    });
+
+  });
+  const menuButton = document.querySelector(".menu-toggle");
+const navigation = document.querySelector("#main-nav");
+
+menuButton.addEventListener("click", function() {
+
+  navigation.classList.toggle("active");
+  menuButton.classList.toggle("active");
+
+});
+const menuLinks = document.querySelectorAll("#main-nav a");
+
+menuLinks.forEach(function(link) {
+
+  link.addEventListener("click", function() {
+
+    navigation.classList.remove("active");
+    menuButton.classList.remove("active");
+
+  });
+
+});
+const requestForm = document.querySelector("#request-form");
+
+requestForm.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const name = requestForm.querySelector('input[type="text"]').value;
+  const phone = requestForm.querySelector('input[type="tel"]').value;
+  const problem = requestForm.querySelector("textarea").value;
+
+  const telegramUsername = "vospitannikk";
+
+  const message =
+    "Здравствуйте! Новая заявка с сайта.\n\n" +
+    "Имя: " + name + "\n" +
+    "Телефон: " + phone + "\n" +
+    "Проблема: " + problem;
+
+  const telegramLink =
+    "https://t.me/" + telegramUsername +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(telegramLink, "_blank");
+
+});
+</script>
 </body>
 </html>
